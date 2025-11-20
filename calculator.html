@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>ماشین حساب </title>
+<style>
+  body {
+    background: #1e1e1e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: sans-serif;
+    direction: rtl;
+  }
+
+  .calculator {
+    background: #2c2f33;
+    padding: 20px;
+    border-radius: 18px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  }
+
+  .screen {
+    width: 100%;
+    height: 55px;
+    font-size: 28px;
+    text-align: right;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background: #e3e3e3;
+    margin-bottom: 16px;
+    pointer-events: none;
+  }
+
+  .btn {
+    width: 60px;
+    height: 60px;
+    margin: 6px;
+    font-size: 23px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+
+  .btn:hover {
+    transform: scale(1.08);
+  }
+
+  .num {
+    background: #4f4f4f;
+    color: #fff;
+  }
+
+  .op {
+    background: #ff9500;
+    color: #fff;
+  }
+
+  .equal {
+    background: #28b463;
+    color: #fff;
+  }
+
+  .clear {
+    background: #e74c3c;
+    color: #fff;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="calculator">
+  <input class="screen" id="screen" disabled>
+
+  <div>
+    <button class="btn num" onclick="press('7')">7</button>
+    <button class="btn num" onclick="press('8')">8</button>
+    <button class="btn num" onclick="press('9')">9</button>
+    <button class="btn op" onclick="press('/')">÷</button>
+  </div>
+
+  <div>
+    <button class="btn num" onclick="press('4')">4</button>
+    <button class="btn num" onclick="press('5')">5</button>
+    <button class="btn num" onclick="press('6')">6</button>
+    <button class="btn op" onclick="press('*')">×</button>
+  </div>
+
+  <div>
+    <button class="btn num" onclick="press('1')">1</button>
+    <button class="btn num" onclick="press('2')">2</button>
+    <button class="btn num" onclick="press('3')">3</button>
+    <button class="btn op" onclick="press('-')">−</button>
+  </div>
+
+  <div>
+    <button class="btn num" onclick="press('0')">0</button>
+    <button class="btn clear" onclick="clearScreen()">C</button>
+    <button class="btn equal" onclick="calculate()">=</button>
+    <button class="btn op" onclick="press('+')">+</button>
+  </div>
+</div>
+
+<script>
+  let screen = document.getElementById("screen");
+
+  function press(value) {
+    screen.value += value;
+  }
+
+  function clearScreen() {
+    screen.value = "";
+  }
+
+  function calculate() {
+    try {
+      screen.value = eval(screen.value);
+    } catch {
+      screen.value = "Error";
+    }
+  }
+</script>
+
+</body>
+</html>
